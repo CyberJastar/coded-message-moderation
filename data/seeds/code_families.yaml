@@ -1,0 +1,143 @@
+# Code families: consistent code-word schemes. Every family maps the same 10 entities, so any scenario can be coded
+# in any family. Scenario templates list which entities they use.
+# Entities: contraband, phone, money, handoff, witness, staff, police, leave, hurt, meeting
+
+food_terms:
+  description: Contraband and money referred to as groceries, cooking and meals
+  mappings:
+    contraband: [vitamins, seasoning, the sauce]
+    phone: [the blender, a toaster]
+    money: [groceries, bread]
+    handoff: [dropping off the casserole, bringing a plate]
+    witness: [the picky eater, the one who can't keep a recipe secret]
+    staff: [the waiter, the lunch lady]
+    police: [the health inspector]
+    leave: [leaving the table early, skipping dessert]
+    hurt: [cook his goose, put him on the grill]
+    meeting: [dinner, the cookout]
+
+sports_terms:
+  description: Plans and items referred to as games, gear and scores
+  mappings:
+    contraband: [the gear, equipment]
+    phone: [a new glove, the scoreboard]
+    money: [the score, points]
+    handoff: [the pass, the handoff play]
+    witness: [the benchwarmer, the ref who blows the whistle]
+    staff: [the coach, the umpire]
+    police: [the league office, the refs]
+    leave: [stealing home, the fast break]
+    hurt: [putting him on the injured list, a hard foul]
+    meeting: [practice, the game]
+
+family_events:
+  description: Plans framed as birthdays, reunions and holidays
+  mappings:
+    contraband: [the gift, party favors]
+    phone: [the photo album]
+    money: [the envelope, the gift fund]
+    handoff: [bringing the present, dropping off the gift bag]
+    witness: [the gossiping auntie, the cousin who talks too much]
+    staff: [the chaperone]
+    police: [the in-laws]
+    leave: [the family trip, going home for the holidays]
+    hurt: [a talking-to he won't forget, an intervention]
+    meeting: [the reunion, the birthday party]
+
+weather_terms:
+  description: Items and plans referred to as weather and forecasts
+  mappings:
+    contraband: [the rain, snow]
+    phone: [the forecast, the radar]
+    money: [sunshine]
+    handoff: [when the storm rolls in, the downpour]
+    witness: [the weatherman]
+    staff: [the clouds]
+    police: [the storm chasers]
+    leave: [the front moving through, blowing out of town]
+    hurt: [a lightning strike, hail damage]
+    meeting: [the cold front]
+
+car_repair:
+  description: Items and plans referred to as car parts, repairs and the shop
+  mappings:
+    contraband: [the parts, the oil]
+    phone: [the battery, the radio]
+    money: [the tune-up fee, oil change money]
+    handoff: [the delivery from the shop, dropping off the parts]
+    witness: [the mechanic who runs his mouth]
+    staff: [the shop manager]
+    police: [the tow truck]
+    leave: [the road trip, taking her out for a drive]
+    hurt: [a flat tire, a fender bender]
+    meeting: [the inspection]
+
+church_terms:
+  description: Items and plans framed as church, service and fellowship
+  mappings:
+    contraband: [the hymnals, communion]
+    phone: [the prayer line]
+    money: [the offering, tithes]
+    handoff: [passing the plate]
+    witness: [the choir lady, the deacon who talks]
+    staff: [the ushers]
+    police: [the elders]
+    leave: [the mission trip, the revival]
+    hurt: [a come-to-Jesus talk, laying hands]
+    meeting: [Bible study, service]
+
+music_terms:
+  description: Items and plans referred to as records, shows and the music business
+  mappings:
+    contraband: [the records, new tracks]
+    phone: [the mic, the speaker]
+    money: [the royalties, gig money]
+    handoff: [dropping the mixtape]
+    witness: [the hater, the backup singer]
+    staff: [venue security, the manager]
+    police: [the critics]
+    leave: [the tour, going on the road]
+    hurt: [making him face the music, a diss track]
+    meeting: [the show, the session]
+
+school_terms:
+  description: Items and plans referred to as school, homework and class
+  mappings:
+    contraband: [homework, school supplies]
+    phone: [the textbook, the calculator]
+    money: [lunch money, tuition]
+    handoff: [turning in the assignment]
+    witness: [the tattletale, the class clown]
+    staff: [the hall monitor, the substitute]
+    police: [the principal]
+    leave: [early dismissal, the field trip]
+    hurt: [detention, a failing grade]
+    meeting: [the parent-teacher conference, class]
+
+gardening_terms:
+  description: Items and plans referred to as plants, seeds and yard work
+  mappings:
+    contraband: [the seeds, fertilizer]
+    phone: [the watering can]
+    money: [the harvest, green beans]
+    handoff: [planting it, the mulch delivery]
+    witness: [the weeds, the nosy neighbor]
+    staff: [the scarecrow]
+    police: [pest control]
+    leave: [transplanting, moving the plants outside]
+    hurt: [pulling the weeds, pruning him back]
+    meeting: [the garden club]
+
+medical_terms:
+  description: Items and plans referred to as medicine, appointments and the clinic
+  mappings:
+    contraband: [the medicine, the prescription]
+    phone: [the thermometer, the hearing aid]
+    money: [the copay, the bill]
+    handoff: [the refill]
+    witness: [the patient who complains, the nurse who gossips]
+    staff: [the orderly, the night nurse]
+    police: [the specialists]
+    leave: [the discharge, checking out]
+    hurt: [a shot he won't like, a checkup]
+    meeting: [the appointment]

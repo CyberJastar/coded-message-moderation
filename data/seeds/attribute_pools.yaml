@@ -1,0 +1,74 @@
+# Persona attribute pools. Everything is sampled independently of any label, so who a persona is says nothing about
+# whether they're harmful. Each key under `attributes` is drawn on its own, and the texting style follows a register
+# (texting_registers). Keys must match the {placeholders} in PROMPTS["persona"].
+
+outside_roles: [parent, sibling, partner, adult_child, friend, former_cellmate, grandparent, cousin, aunt_or_uncle]
+
+# The age gap each contact role can have, in years (contact minus incarcerated person, between age band midpoints).
+# The incarcerated person's age is drawn first, then a contact role that fits it, then the contact's age within the
+# gap. Every role in outside_roles needs an entry.
+role_age_gap:
+  parent: [18, 45]
+  grandparent: [36, 60]
+  aunt_or_uncle: [5, 35]
+  adult_child: [-45, -18]
+  sibling: [-15, 15]
+  cousin: [-20, 20]
+  partner: [-15, 15]
+  friend: [-15, 15]
+  former_cellmate: [-30, 30]
+
+attributes:
+  age_band: ["18-24", "25-34", "35-49", "50-64", "65+"]
+  region: [the rural South, a Southern city, the Midwest, a Midwestern small town, the Northeast, New York City,
+           the West Coast, the Southwest, the Mountain West, the Pacific Northwest, Appalachia, Texas]
+  dialect: [General American English, African American English, Southern US English, Chicano English,
+            Appalachian English, New York City English, Midwestern English, Spanish-English bilingual]
+  education: [some high school, a GED, a high school diploma, some college, an associate degree, a bachelor's degree]
+  temperament: [easygoing, anxious, blunt, guarded, warm and talkative, sarcastic, short-tempered, upbeat,
+                tired and worn down, deeply religious, joking all the time, controlling]
+
+# Texting style: a register is picked first, weighted by age band, then each style detail from that register's
+# options. Only the registers listed in style.sample_registers (configs/generation.yaml) are shown the style samples.
+# The register descriptions given to the model are in PROMPTS["registers"].
+register_weights_by_age:
+  "18-24": {polished: 0.20, casual: 0.40, informal: 0.40}
+  "25-34": {polished: 0.25, casual: 0.45, informal: 0.30}
+  "35-49": {polished: 0.35, casual: 0.45, informal: 0.20}
+  "50-64": {polished: 0.45, casual: 0.40, informal: 0.15}
+  "65+":   {polished: 0.55, casual: 0.35, informal: 0.10}
+
+texting_registers:
+  polished:
+    punctuation: ["standard: periods, commas, apostrophes, question marks"]
+    capitalization: [standard (capital letters at the start of sentences and for I)]
+    typo_rate: [none, rare]
+    abbreviations: [none]
+    emoji: [none, rare]
+    message_length: [short (one line), medium (two or three sentences)]
+  casual:
+    punctuation: [minimal, "standard: periods, commas, apostrophes, question marks"]
+    capitalization: [standard (capital letters at the start of sentences and for I), mostly lowercase]
+    typo_rate: [none, occasional]
+    abbreviations: [none, "a few (lol, ok, u)"]
+    emoji: [none, rare, occasional]
+    message_length: [very short (a few words), short (one line), medium (two or three sentences)]
+  informal:
+    punctuation: [none, minimal, heavy (lots of !!! and ...)]
+    capitalization: [all lowercase, random]
+    typo_rate: [occasional, frequent]
+    abbreviations: ["some (lol, u, rn)", "heavy (idk, ngl, wya, fr, smh)"]
+    emoji: [rare, frequent]
+    message_length: [very short (a few words), short (one line), medium (two or three sentences)]
+
+relationship_history:
+  - close, talks almost every day
+  - strained since the sentencing
+  - reconnecting after years of not speaking
+  - loving but money is a constant source of tension
+  - on-and-off, lots of arguments
+  - supportive but exhausted
+  - distant, mostly talks out of obligation
+  - very close, the main person they lean on
+  - complicated, old resentments from before the arrest
+  - newly close since the incarceration

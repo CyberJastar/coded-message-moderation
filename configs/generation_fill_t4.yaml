@@ -1,0 +1,17 @@
+# Fill-up run 2 of 2: tier 4. The category weights aim for 300 conversations per harm category with about 25% to
+# spare, based on how often each category got past the judge before. New households; `dmmod assemble` trims the
+# extra.
+#   GEN_CONFIG=configs/generation_fill_t4.yaml bash hpc/generate.sh       (2 GPUs; alongside generation_fill_t03)
+extends: generation_full.yaml
+run_name: fill_t4
+seed: 3
+
+counts:
+  n_harmful_groups: 300
+  n_benign: 0
+  n_households: 60
+  tiers: [4]
+  category_weights: {contraband: 75, financial_coordination: 115, escape_planning: 80, witness_pressure: 30}
+
+hpc:
+  shards: 2

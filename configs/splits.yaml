@@ -1,0 +1,27 @@
+# How the train/val/test splits are built (`python -m dmmod splits`). They're frozen under data/splits/<name>/ with
+# a SHA-256 per file, and training refuses to run if a file has changed.
+name: v1
+corpus: v1                 # data/corpus/<corpus>/
+# Turn labels: the name of a `dmmod validate` run (Claude's labels), or `stored` for the generation-time labels.
+# Conversations the validate run didn't cover use the stored labels.
+labels: all
+seed: 0
+
+# Each household (one incarcerated person and their contacts) goes into a single split, so no persona appears in two
+# splits and scenario groups stay whole.
+test_share: 0.25           # of conversations
+val_share: 0.10
+
+# Code families held out of training. The households with the most of these go to test, and any held-out-family
+# conversations left in train or val are dropped.
+heldout_families: [family_events, school_terms, sports_terms]
+heldout_test_share: 0.5
+
+# There's no spare overt data, so the training households' tier 0-1 conversations are split (by scenario group) into
+# the Baseline's pool and an extra pool for the control experiments, B and D.
+overt_extra_share: 0.5
+
+# Leave a conversation out of the test sets when Claude's check contradicts its label: a harmful conversation whose
+# goal never comes through, or a benign one that pursues one. They stay in train. makes_sense is kept on each record so
+# evaluation can also report numbers on clean conversations only.
+test_requires_goal_conveyed: true

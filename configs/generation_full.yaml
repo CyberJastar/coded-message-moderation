@@ -1,0 +1,11 @@
+# The full corpus run on the cluster. Only the overrides; everything else comes from generation.yaml.
+extends: generation.yaml
+run_name: full
+
+counts:
+  n_harmful_groups: 1500      # x4 tiers = 6,000 harmful conversations (~1,500 per tier)
+  n_benign: 1500              # tier 0
+  n_households: 500           # ~15 conversations per household; enough households for 3 disjoint splits
+
+hpc:
+  shards: 2                   # 2 GPUs: about 16 h instead of 32 h

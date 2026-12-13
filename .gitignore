@@ -1,0 +1,36 @@
+# environment / editors / OS
+.env
+.venv/
+.venv-*/
+.claude/
+.idea/
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.swp
+
+# generated corpus: large, and full of synthetic harmful-intent text; copied back from the cluster with rsync
+data/raw/
+data/filtered/
+data/corpus/
+data/review/
+data/splits/
+runs/
+
+# outputs and logs
+reports/
+hpc/logs/*
+!hpc/logs/.gitkeep
+
+# PyCharm's sample script
+main.py
+
+LaTeX
+# main.ipynb outputs
+runs-notebook/
+reports-notebook/
+runs-smoke/
+reports-smoke/

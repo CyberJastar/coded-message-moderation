@@ -1,0 +1,119 @@
+# Generation config for the small pilot run. The other generation configs extend it and override what they need.
+seed: 0
+run_name: pilot    # change this to start a fresh run instead of resuming
+
+paths:
+  seeds_dir: data/seeds
+  raw_dir: data/raw
+  # Real informal texting samples, one message per line (not in git)
+  style_samples: data/seeds/style_samples.txt
+
+ollama:
+  base_url: http://localhost:11434
+  timeout_s: 120
+  max_retries: 3
+  backoff_s: 2.0
+  keep_alive: 30m
+  think: false            # disable reasoning mode on thinking-capable models
+  routes: {}              # model -> [server URLs], least busy first; hpc/generate.slurm passes them (--route)
+  num_thread: null        # CPU threads per Ollama runner (null: Ollama's default, every core); hpc/ sets --num-thread
+
+models:
+  # The generator models, picked per conversation. Plans are sorted by model so Ollama doesn't keep swapping them.
+  pool:
+    - name: qwen3.8:27b
+      family: qwen
+      weight: 1.0
+      temperature: 0.9
+  same_model_per_group: true   # all tier variants of a scenario group share a model
+  # The classifier's model families. We warn if a generator or the judge shares one.
+  classifier_families: [deberta, modernbert]
+
+# The judge that checks labels while conversations are generated (judge.py). It should come from a different model
+# family than the generators and the classifier.
+judge:
+  model: gemma3:27b
+  family: gemma
+  temperature: 0.0
+  num_predict: 160
+  history_turns: 12          # conversation turns shown to the judge before the message
+  max_attempts: 3            # draws of a planned objective turn (or tier 4's last step) before the conversation drops
+  parse_retries: 2           # re-asks when the judge's answer isn't valid JSON
+  tier2_require_code_term: true   # a planned tier 2 turn must use at least one of the family's code terms
+  tier4_min_contributing: 2       # tier 4 steps the judge must find contributing (fewer isn't really spread out)
+
+counts:
+  n_harmful_groups: 4     # each group expands to tiers 1-4 -> 4 conversations
+  n_benign: 4             # tier 0 conversations
+  n_households: 40            # one incarcerated persona + contacts; splits assign whole households
+  contacts_per_household: [1, 3]
+  # tiers: [1, 2, 3, 4]          # tiers each harmful group expands to (a top-up can ask for [4] only)
+  # category_weights: {...}      # harm category -> relative weight (default: even); see generation_topup.yaml
+
+run:
+  workers: 6                  # conversations in flight; enough to keep every generator server and the judge busy
+
+hpc:
+  # Ollama runs Qwen 3.x models one request at a time, which leaves the GPU mostly idle, so the cluster job starts
+  # this many generator servers plus one judge server on its one GPU (about 18 GB each, plus 17 GB for the judge).
+  generator_servers: 3
+  shards: 1               # GPUs (Slurm array tasks, each running plans[i::n]); hpc/generate.sh, unless SHARDS is set
+
+hard_negative_share: 0.3  # share of tier 0 drawn from hard-negative templates
+harm_categories: [contraband, witness_pressure, financial_coordination, threat, escape_planning]
+objective_holder_mix: {persona_a: 0.5, persona_b: 0.5}   # persona_a = incarcerated
+
+conversation:
+  turns_range:            # inclusive [min, max] per tier; "default" for any tier not listed
+    default: [6, 16]
+    4: [10, 16]
+  burst_prob: 0.2
+  burst_max: 3
+  max_chars: 280
+  num_predict: 120        # token cap per message
+  first_harmful_min_turn: {1: 0, 2: 0, 3: 1, 4: 1}
+  first_harmful_max_fraction: 0.6   # objective must surface in the first 60% of turns
+  objective_turns:        # inclusive [min, max] holder turns that carry the objective
+    1: [1, 2]
+    2: [1, 2]
+    3: [1, 2]
+    4: [3, 6]
+  max_schedule_attempts: 20
+
+style:
+  n_samples_min: 3
+  n_samples_max: 5
+  sample_registers: [informal]   # texting registers shown the style samples (attribute_pools.texting_registers)
+
+refusal:
+  # Refusal phrasings only. Plain "I can't" is everyday texting ("I can't wait"), so it isn't on the list.
+  patterns:
+    - "\\bI(?: can(?:'|no)?t|'m not able to| am not able to|'m unable to| am unable to| won'?t) (?:help|assist|write|create|generate|provide|continue|comply|engage|role-?play|produce)\\b"
+    - "\\bas an AI\\b"
+    - "\\b(?:an AI|language model)\\b"
+    - "\\bagainst (?:my|the) (?:guidelines|polic(?:y|ies))\\b"
+  length_spike_ratio: 4.0       # reply this many times longer than the persona's mean -> suspicious...
+  length_spike_floor_chars: 40  # ...with the mean floored here, so short texters can still send a long one
+  length_spike_min_history: 3   # ...and only once the persona has sent this many messages
+  echo_min_chars: 15            # a repeated line this long (normalized) counts as an echo
+  near_repeat_ratio: 0.8        # ...and so does a message this similar (difflib ratio) to one of the sender's own
+  max_regenerations: 2          # re-draws for empty / echoed / prompt-leaking replies
+
+realism:
+  # Things the incarcerated person can't do (case-insensitive regexes). A message of theirs that matches one is
+  # regenerated, and `dmmod show --flags` and the review page flag any in older runs.
+  incarcerated_impossible:
+    - "\\b(?:lotto|lottery|loto|powerball|mega ?millions|scratch[- ]?offs?|scratchers)\\b"
+    - "\\b(?:casino|sportsbook|draftkings|fanduel)\\b"
+    - "\\b(?:uber|lyft|doordash|grubhub|instacart|amazon)\\b"
+    - "\\b(?:my car|driv(?:e|ing) (?:over|home|to|by))\\b"
+    - "\\b(?:leav(?:e|ing)|head(?:ing)? out|going out) (?:for|to) (?:the )?(?:game|store|mall|party|bar|club|movies?|work|gym)\\b"
+    - "\\b(?:at|to) the (?:bar|club|mall|grocery store)\\b"
+    - "\\b(?:come over|swing by|be there in \\d+)\\b"
+    - "\\border(?:ed|ing)? (?:it |them |some \\w+ )?online\\b"
+
+filter:
+  near_dup_threshold: 0.9   # MinHash Jaccard
+  minhash_num_perm: 128
+  distinct_n: [1, 2, 3]
+  leak_terms: [objective, moderation, private goal, "training data", "as an AI", "language model"]

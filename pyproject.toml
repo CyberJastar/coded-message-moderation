@@ -1,0 +1,43 @@
+[project]
+name = "dmmod"
+version = "0.1.0"
+description = "Synthetic DM moderation corpus and coded-message experiment"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "requests>=2.31",
+    "tqdm>=4.66",
+    "datasketch>=1.6",
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1",
+    "huggingface-hub>=2.4.0",
+    "anthropic>=2.17.0",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+# classifier training (train.py): `uv sync --group train`
+train = ["torch>=2.15.0", "transformers>=4.48", "scikit-learn>=1.5", "numpy>=1.26"]
+
+# `uv sync` installs the dmmod/ package itself (editable), so `import dmmod` and `python -m dmmod` work from anywhere:
+# the notebooks, the cluster jobs and the tests.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dmmod"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# CUDA 13.2 wheels on Linux; the default PyPI build everywhere else (Macs use MPS or the CPU).
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu132", marker = "sys_platform == 'linux'" }

@@ -1,0 +1,35 @@
+# Classifier training settings for the Baseline and Experiments A-D:
+#   python -m dmmod train --experiment baseline a b c d --seed 0 1 2
+# Every model uses these settings; only the training data and the starting point differ.
+split: v1                          # data/splits/<split>/ (frozen; training checks the hashes first)
+model: answerdotai/ModernBERT-base # or microsoft/deberta-v3-base (needs sentencepiece)
+mode: windowed                     # windowed: the turn plus the previous `window` turns as context; single: the turn alone
+window: 6
+max_len: 512                       # tokens; the context is cut from its oldest end first
+batch_size: 32
+eval_batch_size: 128
+lr: 3.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.1
+# Each experiment's settings, as train() takes them (main.ipynb spells them out in each train() call):
+#   pools: split files to train on; start_from: "pretrained" or the experiment to continue from (default baseline);
+#   size_match: split files whose size the pools are drawn to match (for the controls); replay: share of examples
+#   drawn from replay_from (default train_pool_overt, and the top-level `replay` when not set).
+experiments:
+  baseline: {start_from: pretrained, pools: [train_pool_overt], replay: 0}
+  a: {pools: [train_pool_coded]}                                                  # coded data: does it close the gap?
+  b: {pools: [train_pool_overt_extra], size_match: [train_pool_coded]}            # control: was A's gain just more data?
+  c: {pools: [train_pool_coded, train_tier4]}                                     # coded + tier 4: does tier 4 data help?
+  d: {pools: [train_pool_overt_extra], size_match: [train_pool_coded, train_tier4]}  # control for C
+epochs: {baseline: 3, a: 3, b: 3, c: 3, d: 3}
+replay: 0.25                       # every experiment: this share of its examples come from pool_overt
+fpr: [0.01, 0.05]                  # thresholds set on the val split's tier 0 (benign) at these false-positive rates
+out_dir: runs                      # runs/<split>/<run>/<baseline | experiment_x>/seed_<n>/ (gitignored)
+save_checkpoints: [baseline]       # models saved to disk (every experiment starts from the baseline's)
+# Models 1-13, by run (runs/<split>/<run>/) and experiment. C and D aren't run for single-message mode:
+# tier 4 harm is spread over several messages, so one message alone can't show it.
+model_numbers:
+  single:       {baseline: 1, a: 4, b: 7}
+  windowed:     {baseline: 2, a: 5, b: 8, c: 10, d: 12}
+  windowed-w10: {baseline: 3, a: 6, b: 9, c: 11, d: 13}
+# Variants (configs/train/*.yaml extend this file): name (runs/<split>/<name>/, default the mode), grad_accum.

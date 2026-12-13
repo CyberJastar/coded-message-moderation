@@ -1,0 +1,9 @@
+# A 10-turn context window (the default is 6; tier 4 runs 10-16 turns): Models 3, 6, 9, 11, 13. Longer inputs, so
+# half the batch with 2 accumulation steps: the effective batch stays 32. Its own baseline is trained.
+extends: encoder.yaml
+name: windowed-w10
+window: 10
+max_len: 1024
+batch_size: 16
+grad_accum: 2
+eval_batch_size: 64

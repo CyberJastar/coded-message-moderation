@@ -1,0 +1,4 @@
+# Single-message mode: each message alone, no earlier turns as context (Models 1, 4, 7). Baseline and Experiments A
+# and B only.
+extends: encoder.yaml
+mode: single

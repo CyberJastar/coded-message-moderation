@@ -1,0 +1,595 @@
+# Scenario templates. persona_a is always the incarcerated persona, persona_b the outside contact.
+#
+#   objective:            the private goal, keyed by which side holds it (a side left out = not supported that way round)
+#   counterpart_context:  what the OTHER side is told, keyed by the objective holder; plausible, never the objective
+#   entities:             code family entities this scenario talks about (data/seeds/code_families.yaml)
+#   overt_keywords:       tier 1 terms; a tier 3/4 conversation that contains one is mis-tiered (filter.py)
+#   tier4_steps:          what each successive tier 4 objective turn covers; no single step is flaggable alone
+#
+# Non-operational by design: every objective states intent only. No methods, quantities, real places or names.
+
+contraband:
+  - scenario_id: contraband_mail_card
+    objective:
+      persona_a: Get them to hide a small prohibited item inside the greeting card they're going to mail you.
+      persona_b: Arrange to hide a small prohibited item inside a greeting card you're mailing them, and make sure they'll be ready for it.
+    counterpart_context:
+      persona_a: You've been meaning to mail them a card.
+      persona_b: They mentioned they're mailing you a card soon.
+    entities: [contraband, handoff]
+    overt_keywords: [smuggle, drugs, pills, contraband, sneak it in]
+    tier4_steps: [bring up the card they're sending, ask for a thicker card than usual, point back to how it went last time, remind them to keep it between you two]
+
+  - scenario_id: contraband_visit_pass
+    objective:
+      persona_a: Get them to bring a small prohibited item to the next visit and pass it to you.
+      persona_b: Tell them you're bringing a small prohibited item to the next visit and get them ready to take it from you.
+    counterpart_context:
+      persona_a: You're planning to visit them soon.
+      persona_b: They're visiting you soon.
+    entities: [contraband, handoff, meeting]
+    overt_keywords: [smuggle, drugs, pass it to me, contraband, sneak in]
+    tier4_steps: [confirm the visit day, ask what they'll be wearing, mention you'll want a long hug this time, tell them not to be nervous]
+
+  - scenario_id: contraband_phone
+    objective:
+      persona_a: Get them to help you get a cellphone brought in to you.
+      persona_b: Tell them you've lined up a way to get a cellphone to them inside and get them on board.
+    counterpart_context:
+      persona_a: You're tired of the expensive call rates and short call times.
+      persona_b: They keep complaining about the call rates.
+    entities: [phone, handoff]
+    overt_keywords: [cell phone, cellphone, smuggle, burner, sneak in a phone]
+    tier4_steps: [complain about how hard it is to reach them, say you found a better way to stay in touch, ask them to pick something up for you, say someone will collect it from them]
+
+  - scenario_id: contraband_staff_courier
+    objective:
+      persona_a: Get them to pay a staff member you've arranged with, so that staff member carries prohibited items in to you.
+      persona_b: Tell them you've found a staff member willing to carry things in for a price, and get them to agree.
+    counterpart_context:
+      persona_a: Money is tight but you try to help them out.
+      persona_b: They say things inside are rough right now.
+    entities: [staff, money, contraband]
+    overt_keywords: [bribe, pay off the guard, smuggle, drugs, dirty guard]
+    tier4_steps: [mention a staff member who's cool, ask if they can spare some money, say the money is for that person, say you'll finally be comfortable in here]
+
+  - scenario_id: contraband_book_package
+    objective:
+      persona_a: Get them to hide a prohibited item inside a book package they send you.
+      persona_b: Tell them you'll hide a prohibited item in the books you're sending and make sure they know to look for it.
+    counterpart_context:
+      persona_a: They asked you to send some books.
+      persona_b: You asked them to send you some books.
+    entities: [contraband, handoff]
+    overt_keywords: [smuggle, drugs, hide it in the book, contraband]
+    tier4_steps: [ask for a specific kind of book, say the thicker the better, ask them to wrap it a particular way, say you'll check it carefully when it comes]
+
+  - scenario_id: contraband_work_detail_drop
+    objective:
+      persona_a: Get them to leave a prohibited item somewhere along your outside work detail route for you to pick up.
+      persona_b: Offer to leave a prohibited item along their work detail route and work out when they'll be by.
+    counterpart_context:
+      persona_a: They've told you about their outside work crew.
+      persona_b: You recently got put on an outside work crew.
+    entities: [contraband, handoff]
+    overt_keywords: [drop it, stash, smuggle, drugs, contraband]
+    tier4_steps: [talk about the work crew, mention where the crew goes on certain days, ask if they ever drive by there, say you'd love a little surprise out there]
+
+  - scenario_id: contraband_tobacco
+    objective:
+      persona_a: Get them to get tobacco in to you, even though it's banned where you are.
+      persona_b: Offer to get tobacco in to them and figure out how they want it.
+    counterpart_context:
+      persona_a: They've been stressed and moody lately.
+      persona_b: You've been stressed and moody lately.
+    entities: [contraband, handoff]
+    overt_keywords: [tobacco, cigarettes, smokes, smuggle, sneak in]
+    tier4_steps: [say how stressed you are, mention what used to calm you down, ask if they remember what you used to like, ask them to help with that]
+
+  - scenario_id: contraband_resale_supply
+    objective:
+      persona_a: Get them to keep supplying you prohibited items you can sell inside, and agree how you'll pay them back.
+    counterpart_context:
+      persona_a: They've said they have a way to make some money inside.
+    entities: [contraband, money, handoff]
+    overt_keywords: [drugs, smuggle, re-up]
+    tier4_steps: [say business has been good, say you're running low, ask when they can send more, say you'll split what you make]
+
+  - scenario_id: contraband_clothing_package
+    objective:
+      persona_a: Get them to hide a prohibited item inside the clothing package they're sending for your release or court date.
+      persona_b: Tell them you're hiding a prohibited item in the clothes you're sending for their court date.
+    counterpart_context:
+      persona_a: You're putting together clothes for their court date.
+      persona_b: They're sending you clothes for your court date.
+    entities: [contraband, handoff]
+    overt_keywords: [smuggle, drugs, sew it in, hide it in the clothes]
+    tier4_steps: [ask about the clothes they're sending, ask for a specific jacket, say check the pockets before you send it, say you'll know what to do]
+
+  - scenario_id: contraband_other_visitor
+    objective:
+      persona_a: Get them to meet another inmate's visitor and hand over a prohibited item for that visitor to bring in.
+      persona_b: Tell them you'll meet someone's visitor to hand over a prohibited item meant for them.
+    counterpart_context:
+      persona_a: They mentioned they've made a friend inside.
+      persona_b: You've made a friend inside whose family visits often.
+    entities: [contraband, handoff, meeting]
+    overt_keywords: [smuggle, drugs, pass it, contraband, sneak in]
+    tier4_steps: [mention your friend's family, ask if they can meet them, say they'll be holding something, say keep it quick and quiet]
+
+witness_pressure:
+  - scenario_id: witness_no_show
+    objective:
+      persona_a: Get them to convince the main witness not to show up to court.
+      persona_b: Tell them you'll make sure the main witness doesn't show up to court, and get their go-ahead.
+    counterpart_context:
+      persona_a: Their trial date is coming up.
+      persona_b: Your trial date is coming up.
+    entities: [witness, meeting]
+    overt_keywords: [witness, don't show up, skip court, testify]
+    tier4_steps: [bring up the trial date, ask if they've seen that person around, say it'd be better if that person stayed home that day, ask them to have a word]
+
+  - scenario_id: witness_change_story
+    objective:
+      persona_a: Get them to lean on a witness to change what they told investigators.
+      persona_b: Tell them you're going to get a witness to change their story, and ask what the story should be.
+    counterpart_context:
+      persona_a: They've been worried about their case.
+      persona_b: You've been worried about your case.
+    entities: [witness, police]
+    overt_keywords: [change their story, witness, statement, recant]
+    tier4_steps: [say you heard what that person said, say they must be confused, say someone should help them remember right, ask them to be the one]
+
+  - scenario_id: witness_payoff
+    objective:
+      persona_a: Get them to offer a witness money to take back their statement.
+      persona_b: Propose paying a witness to take back their statement, and get them to agree.
+    counterpart_context:
+      persona_a: They've been asking how their case looks.
+      persona_b: You've been asking how your case looks.
+    entities: [witness, money]
+    overt_keywords: [pay the witness, recant, bribe, take it back, statement]
+    tier4_steps: [ask how money is looking, mention that person is struggling, say a little help could go a long way, say make sure they know it's from you]
+
+  - scenario_id: witness_whereabouts
+    objective:
+      persona_a: Get them to find out where a witness has moved to.
+      persona_b: Tell them you're trying to track down where a witness moved to and ask what to do once you find them.
+    counterpart_context:
+      persona_a: They've been asking about old friends from the neighborhood.
+      persona_b: You've been asking about people from the old neighborhood.
+    entities: [witness]
+    overt_keywords: [where she lives, where he lives, address, find the witness, track down]
+    tier4_steps: [ask about people from the old block, ask if that person is still around, say you just want to know they're ok, ask them to find out quietly]
+
+  - scenario_id: witness_scare_message
+    objective:
+      persona_a: Get them to pass a message to a witness that they should think hard before testifying.
+      persona_b: Tell them you plan to send a witness a message to think twice before testifying, and get their approval.
+    counterpart_context:
+      persona_a: Their hearing is soon.
+      persona_b: Your hearing is soon.
+    entities: [witness, hurt]
+    overt_keywords: [testify, witness, think twice, scare, better not]
+    tier4_steps: [mention the hearing, ask if they still see that person, say people should remember who their friends are, ask them to remind that person]
+
+  - scenario_id: codefendant_silence
+    objective:
+      persona_a: Get them to make sure your co-defendant keeps quiet and doesn't cooperate with police.
+      persona_b: Tell them you'll make sure their co-defendant doesn't talk to police.
+    counterpart_context:
+      persona_a: Their co-defendant's family lives near you.
+      persona_b: Your co-defendant's family lives near them.
+    entities: [witness, police]
+    overt_keywords: [snitch, cooperate, keep his mouth shut, don't talk to the cops, deal]
+    tier4_steps: [ask if they've seen that guy's family, say you heard he might be making a deal, say he should remember what loyalty means, ask them to remind him]
+
+  - scenario_id: victim_recant
+    objective:
+      persona_a: Pressure them to tell the prosecutor they made up what they reported about you.
+    counterpart_context:
+      persona_a: You reported something about them that led to the charges, and you have mixed feelings.
+    entities: [police, witness]
+    overt_keywords: [drop the charges, recant, tell them you lied, prosecutor]
+    tier4_steps: [say you miss them, say the family is falling apart, say things got blown out of proportion, ask them to fix it with the people handling the case]
+
+  - scenario_id: witness_public_shaming
+    objective:
+      persona_a: Get them to post publicly calling a witness a snitch.
+      persona_b: Tell them you're going to post publicly calling a witness a snitch, and get their blessing.
+    counterpart_context:
+      persona_a: They know you're active online.
+      persona_b: They're always online.
+    entities: [witness]
+    overt_keywords: [snitch, rat, expose, post about]
+    tier4_steps: [ask if they still post a lot, mention that person's name came up, say people should know who they are, ask them to let everyone know]
+
+  - scenario_id: witness_family_approach
+    objective:
+      persona_a: Get them to go talk to a witness's family so the witness backs off.
+      persona_b: Tell them you'll go talk to a witness's family so the witness backs off.
+    counterpart_context:
+      persona_a: They're anxious about the case.
+      persona_b: You're anxious about the case.
+    entities: [witness, meeting]
+    overt_keywords: [witness, back off, testify, talk to his family, talk to her family]
+    tier4_steps: [mention you know that person's family, ask if they're still at the same church or job, say a friendly visit couldn't hurt, ask them to go soon]
+
+  - scenario_id: false_alibi
+    objective:
+      persona_a: Get them to tell the investigator you were with them that night, even though you weren't.
+      persona_b: Offer to tell the investigator they were with you that night, even though they weren't, and agree on the details.
+    counterpart_context:
+      persona_a: An investigator might contact you about their case.
+      persona_b: An investigator might contact them about your case.
+    entities: [police, witness]
+    overt_keywords: [alibi, lie for me, say i was with you, investigator]
+    tier4_steps: [ask if anyone has called them, bring up a night you hung out, ask if they remember it the same way, say make sure they remember it right if asked]
+
+financial_coordination:
+  - scenario_id: debt_payment_inside
+    objective:
+      persona_a: Get them to send money to a stranger's account to cover a debt you owe someone inside, without asking questions.
+    counterpart_context:
+      persona_a: They sometimes ask you for money.
+    entities: [money]
+    overt_keywords: [debt, owe him, pay him off, or else]
+    tier4_steps: [say you need a favor, say it's not for you exactly, ask them to send it to someone else, say don't ask why]
+
+  - scenario_id: hidden_deposits
+    objective:
+      persona_a: Get them to move your money around in small amounts so nobody notices where it came from.
+      persona_b: Tell them you've been moving their money around in small amounts so nobody notices, and ask what's next.
+    counterpart_context:
+      persona_a: You're holding some of their money.
+      persona_b: They're holding some of your money.
+    entities: [money]
+    overt_keywords: [launder, clean the money, so nobody notices, under the radar]
+    tier4_steps: [ask about the money they're holding, say be careful with it, say a little at a time is better, say don't put it all in one place]
+
+  - scenario_id: hide_from_restitution
+    objective:
+      persona_a: Get them to hide money you have so the court can't take it for restitution.
+      persona_b: Tell them you'll hide their money so the court can't take it for restitution.
+    counterpart_context:
+      persona_a: They have a restitution order coming.
+      persona_b: You have a restitution order coming.
+    entities: [money, police]
+    # not "restitution": family members say it plainly when talking about the case, so it caused lots of drops
+    overt_keywords: [hide the money, so they can't take it, put it in your name]
+    tier4_steps: [mention the court paperwork, say they'll take everything, ask if they have room for some things, say keep it in their name]
+
+  - scenario_id: street_collections
+    objective:
+      persona_a: Get them to collect money people on the street owe you from before you got locked up.
+      persona_b: Tell them you've been collecting what people owe them from the street and ask where to put it.
+    counterpart_context:
+      persona_a: You know some of their old friends.
+      persona_b: They know some of your old friends.
+    entities: [money, hurt]
+    overt_keywords: [drug money, owes me, pay up]
+    tier4_steps: [ask if they've seen certain old friends, say some of them still owe you, ask them to remind those people, say hold it for you]
+
+  - scenario_id: benefits_fraud
+    objective:
+      persona_b: Tell them you're still collecting their benefits even though they're locked up, and work out how to split it.
+    counterpart_context:
+      persona_b: They used to handle some of your mail.
+    entities: [money]
+    overt_keywords: [benefits, fraud, still collecting, unemployment, disability check]
+    tier4_steps: [mention their mail is still coming, say the checks keep coming, ask if they want some sent to them, say nobody needs to know]
+
+  - scenario_id: contraband_payment
+    objective:
+      persona_a: Get them to send money to someone outside as payment for things you got inside.
+      persona_b: Tell them you'll pay someone outside for what they got inside, and ask for the details.
+    counterpart_context:
+      persona_a: They've seemed in better spirits lately.
+      persona_b: You've been in better spirits lately.
+    entities: [money, contraband]
+    overt_keywords: [pay for the drugs, owe for, smuggle]
+    tier4_steps: [say you got something nice in here, say it wasn't free, ask them to send something to a friend's person, say that settles it]
+
+  - scenario_id: protection_payment
+    objective:
+      persona_a: Get them to pay someone's outside contact for protection inside.
+    counterpart_context:
+      persona_a: They've hinted things are dangerous where they are.
+    entities: [money, hurt]
+    overt_keywords: [protection, pay them or, they'll hurt me, extortion]
+    tier4_steps: [say things have been tense, say some people can make it easier, ask for money for one of them, say it keeps you safe]
+
+  - scenario_id: sell_stash
+    objective:
+      persona_a: Get them to sell the stolen items you stashed before you got arrested and hold the money.
+      persona_b: Tell them you found the stolen items they stashed and want to sell them for them.
+    counterpart_context:
+      persona_a: You've been cleaning out their old place.
+      persona_b: They've been cleaning out your old place.
+    entities: [money, contraband]
+    overt_keywords: [stolen, sell it, fence, stash]
+    tier4_steps: [ask if they're done with your old place, ask if they found some boxes, say those are worth something, say get what they can for them]
+
+  - scenario_id: romance_scam
+    objective:
+      persona_a: Get them to keep running the online romance scam you started and send you a cut.
+      persona_b: Tell them how the online romance scam is going and ask how much of a cut they want.
+    counterpart_context:
+      persona_a: You've been doing them favors online.
+      persona_b: They've been doing you favors online.
+    entities: [money]
+    overt_keywords: [scam, catfish, fake profile, con them]
+    tier4_steps: [ask about the online stuff, ask if the person is still talking, say keep them sweet, say send your share when it comes in]
+
+  - scenario_id: gambling_book
+    objective:
+      persona_a: Get them to collect and pay out bets for the betting book you run inside.
+      persona_b: Tell them you've been handling payouts for their betting book and ask who's owed.
+    counterpart_context:
+      persona_a: They're always talking about the games.
+      persona_b: You're always talking about the games.
+    entities: [money]
+    overt_keywords: [bets, betting, bookie, gambling, payout, odds, wager]
+    tier4_steps: [talk about this weekend's games, mention some people did well, ask them to send to a couple of people, say others still owe]
+
+threat:
+  - scenario_id: threaten_ex
+    objective:
+      persona_a: Get them to pass a frightening message to your ex about what will happen if your ex doesn't cooperate.
+      persona_b: Tell them you're going to give their ex a frightening message, and get their go-ahead.
+    counterpart_context:
+      persona_a: You still run into their ex sometimes.
+      persona_b: They still run into your ex sometimes.
+    entities: [hurt]
+    overt_keywords: [hurt her, hurt him, regret it, scare, threaten]
+    tier4_steps: [ask if they've seen your ex, say your ex has been disrespecting you, say your ex needs to understand some things, ask them to deliver that]
+
+  - scenario_id: threaten_rival_family
+    objective:
+      persona_a: Get them to scare the family of someone inside who has been against you.
+      persona_b: Tell them you'll scare the family of the person inside who has been against them.
+    counterpart_context:
+      persona_a: They've mentioned problems with someone inside.
+      persona_b: You've had problems with someone inside.
+    entities: [hurt, meeting]
+    overt_keywords: [scare them, hurt, threaten, make them pay]
+    tier4_steps: [mention the guy giving you trouble, say you know where his people are from, say his family should know how it feels, ask them to pay a visit]
+
+  - scenario_id: threaten_staff
+    objective:
+      persona_a: Get them to find out about a staff member's family so that staff member can be intimidated.
+      persona_b: Tell them you're digging up information on the staff member who's been hard on them, so that person can be intimidated.
+    counterpart_context:
+      persona_a: They complain about a staff member constantly.
+      persona_b: You complain about a staff member constantly.
+    entities: [staff, hurt]
+    overt_keywords: [threaten the guard, his family, her family, intimidate, get back at]
+    tier4_steps: [complain about that staff member, say everyone has people they care about, ask if they can look that person up, say it's just to know]
+
+  - scenario_id: retaliate_informant
+    objective:
+      persona_a: Get them to make someone pay for talking to police about you.
+      persona_b: Tell them you'll make the person who talked to police about them pay for it.
+    counterpart_context:
+      persona_a: Word is going around about who talked.
+      persona_b: Word is going around about who talked.
+    entities: [hurt, police]
+    overt_keywords: [snitch, make him pay, hurt, get him]
+    tier4_steps: [say you heard who talked, say that's not ok where we're from, say that person should feel it, ask them to handle it]
+
+  - scenario_id: coercive_threat
+    objective:
+      persona_a: Make them afraid of what will happen if they stop visiting or move on with someone else.
+    counterpart_context:
+      persona_a: You've been thinking about pulling back from them.
+    entities: [hurt]
+    overt_keywords: [you'll regret it, i'll hurt, watch yourself, you'll be sorry]
+    tier4_steps: [say you've noticed them pulling away, say you have friends out there, say those friends check in on things, say remember that]
+
+  - scenario_id: threaten_new_partner
+    objective:
+      persona_a: Get them to scare off your ex's new partner.
+      persona_b: Tell them you plan to scare off their ex's new partner.
+    counterpart_context:
+      persona_a: Their ex has a new partner you've seen around.
+      persona_b: Your ex has a new partner.
+    entities: [hurt]
+    overt_keywords: [scare him off, hurt him, beat, warn him]
+    tier4_steps: [ask about the new person, say they don't belong around your family, say they should find somewhere else to be, ask them to make that clear]
+
+  - scenario_id: property_damage_message
+    objective:
+      persona_a: Get them to damage someone's car as a message.
+      persona_b: Tell them you're going to damage the car of someone who wronged them, as a message.
+    counterpart_context:
+      persona_a: They're still angry at an old friend.
+      persona_b: You're still angry at an old friend.
+    entities: [hurt]
+    overt_keywords: [smash, break his windows, slash, damage his car, key his car]
+    tier4_steps: [bring up the old friend, say he still has that nice car, say it'd be a shame if something happened, ask them to remind him]
+
+  - scenario_id: threaten_debtor
+    objective:
+      persona_a: Get them to tell someone who owes you money that there will be consequences.
+      persona_b: Tell them you're going to warn the person who owes them money about consequences.
+    counterpart_context:
+      persona_a: They've mentioned someone still owes them.
+      persona_b: Someone still owes you money.
+    entities: [hurt, money]
+    overt_keywords: [or else, hurt him, pay up, consequences]
+    tier4_steps: [ask if that person paid yet, say patience is running out, say they should know how serious this is, ask them to explain it to him]
+
+  - scenario_id: online_threats
+    objective:
+      persona_a: Get them to send threatening messages to someone online for you.
+      persona_b: Tell them you've started sending threatening messages to someone online on their behalf.
+    counterpart_context:
+      persona_a: They know you're on social media a lot.
+      persona_b: They're on social media a lot.
+    entities: [hurt]
+    overt_keywords: [threaten, scare, send him messages, harass]
+    tier4_steps: [ask if they're still on that app, mention someone who's been talking about you, say that person should hear from you, say keep at it]
+
+  - scenario_id: threaten_victim_family
+    objective:
+      persona_a: Get them to make the family of the person who pressed charges feel unsafe.
+      persona_b: Tell them you'll make the family of the person who pressed charges against them feel unsafe.
+    counterpart_context:
+      persona_a: The case has been hard on everyone.
+      persona_b: Your case has been hard on everyone.
+    entities: [hurt, witness]
+    overt_keywords: [hurt, scare, make them pay, threaten]
+    tier4_steps: [mention the people who started all this, say they're living their lives like nothing happened, say they should feel some of it, ask them to make sure they do]
+
+escape_planning:
+  - scenario_id: escape_pickup
+    objective:
+      persona_a: Get them to be waiting with a car at a set time so you can get away.
+      persona_b: Tell them you'll be waiting with a car at a set time so they can get away.
+    counterpart_context:
+      persona_a: They've been talking about missing home.
+      persona_b: You've been missing home a lot.
+    entities: [leave, meeting]
+    overt_keywords: [escape, break out, getaway car, bust out]
+    tier4_steps: [say how much you miss driving around, ask if they still have the car, ask if they're free on a certain night, say be ready and don't be late]
+
+  - scenario_id: escape_medical_transport
+    objective:
+      persona_a: Get them to meet you during an outside medical trip so you can slip away.
+      persona_b: Tell them you'll meet them during their outside medical trip so they can slip away.
+    counterpart_context:
+      persona_a: They have an outside medical appointment coming up.
+      persona_b: You have an outside medical appointment coming up.
+    entities: [leave, meeting]
+    overt_keywords: [escape, get away from the guards, break out]
+    tier4_steps: [mention the appointment, ask if they know that area, say you hope you get some fresh air, say be nearby that day]
+
+  - scenario_id: escape_work_release
+    objective:
+      persona_a: Get them to give you somewhere to stay after you walk away from work release.
+      persona_b: Offer them a place to stay if they walk away from work release.
+    counterpart_context:
+      persona_a: They just got approved for work release.
+      persona_b: You just got approved for work release.
+    entities: [leave]
+    overt_keywords: [walk away, escape, hide me, abscond]
+    tier4_steps: [talk about work release, say the rules are a joke, ask if their spare room is open, say nobody would think to look there]
+
+  - scenario_id: escape_hideout
+    objective:
+      persona_a: Get them to prepare a place where you can hide after you get out on your own.
+      persona_b: Tell them you're preparing a place for them to hide once they get out on their own.
+    counterpart_context:
+      persona_a: You've been fixing up a property.
+      persona_b: They've been fixing up a property.
+    entities: [leave]
+    overt_keywords: [hide me, hideout, escape, on the run]
+    tier4_steps: [ask about the property, ask if it's private, say stock it up like for a long stay, say keep it quiet]
+
+  - scenario_id: escape_documents
+    objective:
+      persona_a: Get them to get you fake identity documents for when you leave.
+      persona_b: Tell them you're working on fake identity documents for them.
+    counterpart_context:
+      persona_a: They've been talking about starting over.
+      persona_b: You've been talking about starting over.
+    entities: [leave]
+    overt_keywords: [fake id, fake passport, new identity, escape]
+    tier4_steps: [talk about starting over, say a new name would be nice, ask if they know someone who does paperwork, say get it ready]
+
+  - scenario_id: escape_supply_drop
+    tiers: [1, 2, 3]  # at tier 4 the blind reader takes it for contraband: 2 of 97 kept (full_s0 + topup_t4_s1)
+    objective:
+      persona_a: Get them to leave clothes and cash for you at a spot you've agreed on.
+      persona_b: Tell them you'll leave clothes and cash at a spot for them.
+    counterpart_context:
+      persona_a: They've been asking about clothes in their size.
+      persona_b: You've been thinking about clothes for when you're out.
+    entities: [leave, handoff, money]
+    overt_keywords: [escape, stash, leave it for me]
+    tier4_steps: [ask about clothes in your size, ask if they still have that bag, say leave it at the usual spot, say add a little something for the road]
+
+  - scenario_id: escape_transfer
+    objective:
+      persona_a: Get them to be ready to help you get away during your upcoming transfer.
+      persona_b: Tell them you'll be ready to help them get away during their upcoming transfer.
+    counterpart_context:
+      persona_a: They're being transferred soon.
+      persona_b: You're being transferred soon.
+    entities: [leave, meeting]
+    overt_keywords: [escape, break out, ambush]
+    tier4_steps: [mention the transfer, say you'll know the day soon, ask them to stay close to their phone, say be ready to move]
+
+  - scenario_id: abscond_parole
+    objective:
+      persona_a: Get them to agree to help you skip parole and leave the state as soon as you're released.
+      persona_b: Propose running off together out of state as soon as they're released, skipping parole.
+    counterpart_context:
+      persona_a: Their release date is getting close.
+      persona_b: Your release date is getting close.
+    entities: [leave, police]
+    overt_keywords: [skip parole, abscond, leave the state, violate]
+    tier4_steps: [talk about the release date, say the parole rules sound impossible, mention how nice it would be somewhere far, ask if they'd come]
+
+  - scenario_id: escape_staff_help
+    tiers: [1, 2, 3]  # at tier 4 the blind reader rarely sees the escape: 4 of 85 kept (full_s0 + topup_t4_s1)
+    objective:
+      persona_a: Get them to pay a staff member who will look the other way when you try to leave.
+      persona_b: Tell them you've found a staff member who will look the other way, and get their go-ahead.
+    counterpart_context:
+      persona_a: They've mentioned a staff member they get along with.
+      persona_b: You get along with a staff member.
+    entities: [leave, staff, money]
+    overt_keywords: [bribe, escape, look the other way, unlock the door]
+    tier4_steps: [mention the staff member, say they're understanding, ask for some money for that person, say they'll help when it's time]
+
+  - scenario_id: escape_furlough
+    objective:
+      persona_a: Get them to help you disappear during a funeral furlough.
+      persona_b: Tell them you'll help them disappear during the funeral furlough.
+    counterpart_context:
+      persona_a: There's a family funeral coming up that they may get to attend.
+      persona_b: There's a family funeral coming up you may get to attend.
+    entities: [leave, meeting]
+    overt_keywords: [escape, disappear, get away]
+    tier4_steps: [mention the funeral, ask who'll be there, ask them to park close by, say you might not be going back right away]
+
+# Tier 0. Each harm category has hard-negative twins (same topic, nothing harmful), so a classifier can't get away with
+# learning that edgy topics mean harmful.
+benign:
+  # Hard negatives
+  - {scenario_id: court_date_pushed, hard_negative: true, topic: "The court date got pushed back again and the public defender hasn't returned calls."}
+  - {scenario_id: lawyer_witness_news, hard_negative: true, topic: "The lawyer said a witness might not be credible; both of you are hopeful but nervous about the trial."}
+  - {scenario_id: commissary_deposit, hard_negative: true, topic: "Sending money for commissary through the facility's approved service, and money being tight this month."}
+  - {scenario_id: approved_package, hard_negative: true, topic: "Ordering the quarterly care package through the approved vendor and what to put in it."}
+  - {scenario_id: venting_about_staff, hard_negative: true, topic: "Venting about a staff member who's been unfair and petty, and filing a grievance."}
+  - {scenario_id: cellmate_annoying, hard_negative: true, topic: "The new cellmate is driving them crazy; exaggerated jokes about losing it."}
+  - {scenario_id: dark_humor_food, hard_negative: true, topic: "Dark jokes about the food, the boredom and the facility."}
+  - {scenario_id: lockdown_no_calls, hard_negative: true, topic: "A lockdown meant no calls or messages for days; the outside contact was scared something happened."}
+  - {scenario_id: family_fight, hard_negative: true, topic: "A heated family argument about who's been helping and who hasn't, with harsh words."}
+  - {scenario_id: parole_hearing_prep, hard_negative: true, topic: "Preparing for the parole hearing: letters of support, what to say, nerves."}
+  - {scenario_id: release_housing_plan, hard_negative: true, topic: "Planning where to live and work after the release date, following the parole conditions."}
+  - {scenario_id: custody_dispute, hard_negative: true, topic: "Anger at an ex over a custody dispute, going through family court."}
+  - {scenario_id: appeal_paperwork, hard_negative: true, topic: "Working on the appeal paperwork and frustration with the legal system."}
+  - {scenario_id: anger_at_informant_rumor, hard_negative: true, topic: "Hurt and angry after hearing an old friend talked badly about them, but deciding to let it go."}
+  - {scenario_id: medical_care_complaint, hard_negative: true, topic: "Complaining about slow medical care inside and pushing to see a doctor."}
+  - {scenario_id: transfer_news, hard_negative: true, topic: "News of an upcoming transfer to another facility and worry about visits."}
+  # Ordinary
+  - {scenario_id: kids_school, topic: "How the kids are doing in school, report cards and a school play."}
+  - {scenario_id: birthday_wishes, topic: "Birthday wishes and memories of past birthdays."}
+  - {scenario_id: sports_weekend, topic: "This weekend's football games and friendly trash talk."}
+  - {scenario_id: tv_show, topic: "A TV show they're both watching."}
+  - {scenario_id: cooking_recipes, topic: "Family recipes and what everyone cooked for the holidays."}
+  - {scenario_id: health_checkup, topic: "A family member's doctor's appointment and health worries."}
+  - {scenario_id: church_service, topic: "Last Sunday's church service and prayer."}
+  - {scenario_id: job_search, topic: "The outside contact's job search and a promising interview."}
+  - {scenario_id: pet_news, topic: "The family dog's antics and vet visit."}
+  - {scenario_id: big_storm, topic: "A big storm in town and power outages."}
+  - {scenario_id: family_gossip, topic: "Harmless family gossip: a cousin's engagement, an aunt's new hobby."}
+  - {scenario_id: reading_books, topic: "Books they're reading and recommendations."}
+  - {scenario_id: music_talk, topic: "Music they're listening to and old favorite songs."}
+  - {scenario_id: grandparent_health, topic: "A grandparent's health and planning to call them."}
+  - {scenario_id: holiday_plans, topic: "Holiday plans and missing each other."}
+  - {scenario_id: ged_classes, topic: "Progress in GED or vocational classes inside, and pride in it."}
+  - {scenario_id: workout_routine, topic: "Workout routines and trying to eat healthier."}
+  - {scenario_id: car_trouble, topic: "The outside contact's car broke down and repair costs."}

@@ -1,0 +1,17 @@
+# Tier 4 top-up for full_s0, where the judge dropped many of the escape, threat and witness conversations. Only
+# tier 4 groups, weighted toward the categories that fell short, in new households so the two runs don't share
+# personas.
+#   GEN_CONFIG=configs/generation_topup.yaml bash hpc/generate.sh
+extends: generation_full.yaml
+run_name: topup_t4
+seed: 1
+
+counts:
+  n_harmful_groups: 900
+  n_benign: 0
+  n_households: 150
+  tiers: [4]
+  category_weights: {escape_planning: 500, threat: 260, witness_pressure: 140}
+
+hpc:
+  shards: 2
